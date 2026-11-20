@@ -40,10 +40,10 @@ export const TUTORIAL_VIDEOS: TutorialVideo[] = [
     blurb: 'Add your van from our catalogue and see your weights straight away.',
   },
   {
-    id: 'u5T9-i5pzfY',
+    id: '-JAwKRCtASw',
     number: 7,
     title: 'Planning your first trip',
-    length: '2:21',
+    length: '3:22',
     blurb: 'From start to destination — travellers, vehicle and caravan, all in one trip.',
   },
 ];
