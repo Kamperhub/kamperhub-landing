@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import PinWeightQuickCheck from '../../../components/PinWeightQuickCheck';
 
@@ -411,6 +412,8 @@ export default function FifthWheelTowingCalculatorPage() {
           </div>
         </div>
       </section>
+
+      <ArticleLinks set="usFix" />
 
       {/* Footer */}
       <footer style={{ padding: '24px', backgroundColor: colors.primary, textAlign: 'center' }}>

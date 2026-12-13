@@ -11,8 +11,8 @@ import { Play, ArrowRight } from 'lucide-react';
  * then the page makes no request to YouTube or Google.
  *
  * Only list videos that are PUBLIC on YouTube — a scheduled/private video shows
- * "Video unavailable" inside the player. Tow Simulator (Tutorial 14) goes public
- * Tue 24 Nov 2026 6pm AEST; swap it in for Tutorial 7 after that.
+ * "Video unavailable" inside the player. Each video also needs its thumbnail saved as
+ * public/videos/tutorials/<id>.jpg; a re-upload changes the id, so add the new file too.
  */
 export const TUTORIALS_PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLdzdByBSmCYc';
 
@@ -40,11 +40,11 @@ export const TUTORIAL_VIDEOS: TutorialVideo[] = [
     blurb: 'Add your van from our catalogue and see your weights straight away.',
   },
   {
-    id: '-JAwKRCtASw',
-    number: 7,
-    title: 'Planning your first trip',
-    length: '3:22',
-    blurb: 'From start to destination — travellers, vehicle and caravan, all in one trip.',
+    id: 'qIC6GrUJ3gc',
+    number: 14,
+    title: 'The Tow Simulator',
+    length: '2:30',
+    blurb: 'Move the load around and watch your weights and sway risk change before you pack.',
   },
 ];
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 
 const APP_URL = 'https://app.kamperhub.com';
@@ -554,6 +555,8 @@ export default function CaravanWeightDistributionGuidePage() {
           </div>
         </div>
       </section>
+
+      <ArticleLinks set="auLoading" />
 
       {/* Footer */}
       <footer style={{ padding: '24px', backgroundColor: colors.primary, textAlign: 'center' }}>

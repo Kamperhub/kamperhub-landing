@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import TowCheckWidget from '../../components/TowCheckWidget';
 
@@ -710,6 +711,8 @@ export default function CaravanTowingWeightCalculatorPage() {
           </div>
         </div>
       </section>
+
+      <ArticleLinks set="auWeight" />
 
       {/* Footer */}
       <footer style={{ padding: '24px', backgroundColor: colors.primary, textAlign: 'center' }}>

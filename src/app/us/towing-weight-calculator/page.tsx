@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import TowCheckWidget from '../../../components/TowCheckWidget';
 
@@ -377,6 +378,8 @@ export default function USTowingWeightCalculatorPage() {
           </div>
         </div>
       </section>
+
+      <ArticleLinks set="usWeight" />
 
       <footer style={{ padding: '24px', backgroundColor: colors.primary, textAlign: 'center' }}>
         <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', margin: 0 }}>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import ArticleLinks from '@/components/ArticleLinks';
 import Image from 'next/image';
 import {
   Map,
@@ -1259,6 +1260,8 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <ArticleLinks set="home" />
+
       {/* Footer */}
       <footer style={{ padding: '48px 0', backgroundColor: colors.primary }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
@@ -1293,6 +1296,17 @@ export default function LandingPage() {
                 <a href="/caravan-trip-planner" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Trip Planner</a>
                 <a href="/caravan-weight-distribution-guide" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Weight Distribution Guide</a>
                 <a href="/caravan-overweight-fines-australia" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Overweight Fines</a>
+                <a href="/resources" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Travel Resources</a>
+                <a href="/community" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Community</a>
+              </div>
+              <div>
+                <h4 style={{ color: colors.white, fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>For US RVers</h4>
+                <a href="/us/towing-weight-calculator" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Towing Weight Calculator</a>
+                <a href="/us/5th-wheel-towing-calculator" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>5th Wheel Calculator</a>
+                <a href="/us/tow-simulator" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Tow Simulator</a>
+                <a href="/us/rv-trip-planner" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>RV Trip Planner</a>
+                <a href="/us/trailer-weight-distribution-guide" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Weight Distribution Guide</a>
+                <a href="/us/overweight-trailer-fines" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Overweight Trailer Fines</a>
               </div>
               <div>
                 <h4 style={{ color: colors.white, fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>Legal</h4>
