@@ -240,7 +240,7 @@ export default function TowSimulatorPage() {
             </a>
           </div>
           <p style={{ fontSize: '14px', color: colors.slate, marginTop: '12px' }}>
-            Start with the free weight check on your own rig. The Tow Simulator (Pro) is for owners who need to move cargo, run scenarios, and find a setup that passes.
+            Start with the free weight check on your own rig. In the Tow Simulator you can view that rig on Free, build and save setups on Explorer, and move cargo and compare scenarios on Pro.
           </p>
         </div>
       </section>

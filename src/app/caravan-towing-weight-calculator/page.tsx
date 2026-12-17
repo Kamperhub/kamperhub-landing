@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     question: 'Is the KamperHub weight calculator free?',
-    answer: 'Yes. KamperHub\'s weight compliance dashboard is available on the free plan. It checks your GVM, ATM, GCM, towing capacity, and towball percentage. For advanced features like the tow simulator, weight distribution analysis, and cargo zone tracking, you can upgrade to the Pro plan.',
+    answer: 'Yes. The free plan includes your Rig Report, which shows the result of every weight check on your own vehicle and caravan. It checks your GVM, ATM, GCM, towing capacity, and towball percentage. You also see the Tow Simulator for your own rig, read-only. Explorer lets you build and save your own setups. Pro adds the figures behind each check, the fix plan and moving cargo between zones.',
   },
   {
     question: 'How accurate are caravan weight calculators?',
@@ -223,7 +223,7 @@ export default function CaravanTowingWeightCalculatorPage() {
             towing capacity and towball weight against manufacturer limits — for free, in under two minutes.
           </p>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
           {/* Embedded tow check widget — prominent placement */}
           <div style={{
@@ -257,7 +257,7 @@ export default function CaravanTowingWeightCalculatorPage() {
               Full Weight Compliance Check →
             </a>
             <p style={{ fontSize: '14px', color: colors.slate, marginTop: '12px' }}>
-              No credit card required. Free plan includes full weight compliance dashboard.
+              No credit card required. The free plan includes your Rig Report: a result for every weight check.
             </p>
           </div>
         </div>

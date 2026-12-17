@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     question: 'Is the KamperHub weight calculator free?',
-    answer: 'Yes. KamperHub\'s weight compliance dashboard is available on the free plan. It checks your GVWR, GCWR, towing capacity, and tongue weight percentage. For advanced features like the tow simulator, weight distribution analysis, and cargo zone tracking, you can upgrade to the Pro plan.',
+    answer: 'Yes. The free plan includes your Rig Report, which shows the result of every weight check on your own vehicle and trailer. It checks your GVWR, GCWR, towing capacity, and tongue weight percentage. You also see the Tow Simulator for your own rig, read-only. Explorer lets you build and save your own setups. Pro adds the figures behind each check, the fix plan and moving cargo between zones.',
   },
   {
     question: 'How accurate are towing weight calculators?',
@@ -158,7 +158,7 @@ export default function USTowingWeightCalculatorPage() {
             RV Towing Weight Calculator — Can My Truck or SUV Tow This Trailer?
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
           <p style={{ fontSize: '20px', color: colors.slate, marginBottom: '32px', lineHeight: '1.6' }}>
             Check if your truck can safely tow your trailer — for free. Our calculator checks your GVWR, GCWR,
@@ -190,7 +190,7 @@ export default function USTowingWeightCalculatorPage() {
               Full Weight Compliance Check →
             </a>
             <p style={{ fontSize: '14px', color: colors.slate, marginTop: '12px' }}>
-              No credit card required. Free plan includes full weight compliance dashboard.
+              No credit card required. The free plan includes your Rig Report: a result for every weight check.
             </p>
           </div>
         </div>

@@ -102,7 +102,7 @@ export default function FifthWheelTowingCalculatorPage() {
             Can My Truck Tow a 5th Wheel? Check Payload and Pin Weight First
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
           <p style={{ fontSize: '20px', color: colors.slate, marginBottom: '32px', lineHeight: '1.6' }}>
             Towing a 5th wheel is different because a much larger portion of the trailer&apos;s weight is carried directly
@@ -136,7 +136,7 @@ export default function FifthWheelTowingCalculatorPage() {
               Full Pin Weight &amp; Payload Check →
             </a>
             <p style={{ fontSize: '14px', color: colors.slate, marginTop: '12px' }}>
-              No credit card required. Free plan includes full weight compliance dashboard.
+              No credit card required. The free plan includes your Rig Report: a result for every weight check.
             </p>
           </div>
         </div>
