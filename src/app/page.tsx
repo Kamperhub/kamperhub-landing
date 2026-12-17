@@ -4,32 +4,11 @@ import { useState, useEffect } from 'react';
 import ArticleLinks from '@/components/ArticleLinks';
 import Image from 'next/image';
 import {
-  Map,
-  Scale,
-  Car,
-  Fuel,
-  CheckSquare,
-  DollarSign,
-  ChevronDown,
-  Check,
-  Menu,
-  X,
-  Droplets,
-  Battery,
-  Thermometer,
-  Clock,
-  Gauge,
-  ArrowRight,
-  Download,
-  Tent,
-  Refrigerator,
-  MapPin,
-  Timer,
-  Package,
-  AlertTriangle,
+  Map, Scale, ChevronDown, Check, Menu, X, Battery, Gauge, ArrowRight, Download, Package, AlertTriangle, Timer,
 } from 'lucide-react';
 import { explorerPriceLabel, explorerMonthlyEquivalentLabel } from '@/lib/explorerPrice';
 import TutorialVideos from '@/components/TutorialVideos';
+import { HomeHero, HomeShowcase, HomeWhatsNew, HomeVoices } from '@/components/home/HomeSections';
 
 // Brand Colors - Bush Meets Coast palette
 const colors = {
@@ -122,71 +101,8 @@ export default function LandingPage() {
     }
   };
 
-  const features = [
-    {
-      icon: Map,
-      title: 'Smart Trip Planning',
-      description: 'Plan routes with fuel stops, weather forecasts, and realistic travel times. Save trips and access them anywhere.',
-      tone: colors.tone.sage
-    },
-    {
-      icon: Car,
-      title: 'Your Digital Garage',
-      description: 'Store vehicle + caravan specs and your full gear inventory. Every item\'s weight flows straight into the tow simulator — no double entry.',
-      tone: colors.tone.teal
-    },
-    {
-      icon: Fuel,
-      title: 'Fuel Gap Warnings',
-      description: 'Outback leg with no fuel for 400km? KamperHub flags it before you leave, so you know whether you need a jerry can or a different route.',
-      tone: colors.tone.clay
-    },
-    {
-      icon: CheckSquare,
-      title: 'Packing & Pre-Departure',
-      description: '50+ packing templates, 60+ pre-departure checks across 12 categories. Tyres, coupling, lights, brakes — never miss a critical item.',
-      tone: colors.tone.sage
-    },
-    {
-      icon: DollarSign,
-      title: 'Trip Budgets & Expenses',
-      description: 'Set trip budgets by category with auto fuel estimates. Track expenses and see where your money goes.',
-      tone: colors.tone.teal
-    },
-    {
-      icon: Clock,
-      title: 'Sync & Reminders',
-      description: 'Pre-trip reminders by email and calendar sync for departure dates. Packing checklist emails to travellers 5 days out — never miss a critical window.',
-      tone: colors.tone.clay
-    },
-    {
-      icon: Tent,
-      title: 'Free Camping Finder',
-      description: 'Discover free and low-cost campsites across Australia. Filter by amenities like toilets, water, pet-friendly, and powered sites.',
-      tone: colors.tone.sage
-    },
-    {
-      icon: Droplets,
-      title: 'Find Utilities Anywhere',
-      description: 'Locate water fill points, dump stations, LPG refills, public toilets, and laundry facilities near you or along your route.',
-      tone: colors.tone.teal
-    },
-  ];
-
-  const calculators = [
-    { name: 'Towing Safety', icon: Scale },
-    { name: 'Towing Capacity', icon: Car },
-    { name: 'Fuel Cost', icon: Fuel },
-    { name: 'Tyre Pressure', icon: Gauge },
-    { name: 'Water Tank', icon: Droplets },
-    { name: 'Power System Planner', icon: Battery },
-    { name: 'Gas/LPG Usage', icon: Thermometer },
-    { name: 'Fridge Runtime', icon: Refrigerator },
-    { name: 'Trip Cost', icon: DollarSign },
-    { name: 'Travel Time', icon: Clock },
-    { name: 'Fuel Stops', icon: MapPin },
-  ];
-
+  // Mirrors FREE_/EXPLORER_/PRO_FEATURES in kamperhub-app src/lib/planLimits.ts.
+  // Change both together, and keep every line true of the live app.
   const plans = [
     {
       name: 'Free',
@@ -197,13 +113,13 @@ export default function LandingPage() {
       border: '#e5e7eb',
       badge: null,
       features: [
-        'Weight safety check on your rig',
-        'Trip planning (1 active trip)',
-        'Free camping finder',
-        'Explore & POI search',
-        'Blog & guides',
-        'Basic garage (1 vehicle + 1 caravan)',
-        '6 calculator tools',
+        'Your Rig Report, with a result for every weight check',
+        'Tow Simulator on your own rig (read-only)',
+        'Plan any route, save 1 trip (up to 3 stops, start and finish included)',
+        'Trip journal and Follow along',
+        'Free camping, rest areas and Explore (daily search limit)',
+        '1 vehicle, 1 caravan and 2 gear items',
+        'Power setup and basic calculators',
       ],
       cta: 'Get Started Free',
       ctaBg: '#6b7280',
@@ -219,13 +135,14 @@ export default function LandingPage() {
       badge: null,
       features: [
         'Everything in Free, plus:',
-        'Unlimited trip planning',
-        'Route planner with Trip Advisor',
-        'Packing lists & 50+ templates',
-        'Tow Simulator (own rig, axle slider)',
-        'Travel statistics',
-        'Traveller profiles (up to 2)',
-        'All 11 calculator tools',
+        'Save and share unlimited trips, any length',
+        'Journeys: link trips into one long trip',
+        'Itinerary emailed to all your travellers',
+        'Packing lists (50+ templates) and the meal planner',
+        'Unlimited vehicles and caravans',
+        'Tow Simulator: build and save your own setups',
+        '10 gear items and 2 travellers',
+        'Fuel and trip cost calculators',
       ],
       cta: `Get Explorer — ${explorerYr}`,
       ctaBg: colors.primary,
@@ -238,16 +155,18 @@ export default function LandingPage() {
       color: '#7c3aed',
       bg: colors.white,
       border: '#7c3aed',
-      badge: 'Most Popular',
+      badge: 'Full access',
       features: [
         'Everything in Explorer, plus:',
-        'Tow Simulator — full edit (cargo zones, scenarios, WDH)',
-        'Weight Compliance Report (PDF + Verification Record)',
-        'Pre-departure checklists',
-        'Expense tracking & budgets',
-        'Household members (up to 5)',
-        'Unlimited vehicles & caravans',
-        'Full inventory management',
+        'The kilograms behind your Rig Report, check by check',
+        'The fix plan: what to move, and where',
+        'Front and rear axle loads',
+        'A PDF of your weight check, and a weighbridge record',
+        'Accessories counted in your weights',
+        'Fuel stops planner and pre-departure checklists',
+        'Expenses and trip budgets',
+        'Household sharing (up to 5)',
+        'Unlimited gear and travellers',
       ],
       cta: 'Get Pro — $49/yr',
       ctaBg: '#7c3aed',
@@ -258,58 +177,57 @@ export default function LandingPage() {
   const faqs = [
     {
       q: 'Is there a free plan?',
-      a: `Yes! KamperHub has a free plan that includes the weight safety check on your own rig, trip planning (1 active trip), free camping finder, basic garage and 6 calculator tools. Upgrade to Explorer (${explorerYear}) for unlimited trip planning, packing lists, the Tow Simulator on your own rig, and all 11 calculators — or Pro ($49/year) for the full Tow Simulator (cargo zones, scenarios, WDH), the Weight Compliance Report PDF, household sharing, expense tracking and full inventory management.`
+      a: `Yes, and it stays free. You get your Rig Report, the trip journal, free camping and rest areas, one vehicle and one caravan, and basic calculators. You can plan a route of any length and save one trip with up to 3 stops, counting the start and finish. No credit card needed.`
     },
     {
-      q: 'Do I need a credit card to sign up?',
-      a: 'No! Sign up for free without entering any payment details. We\'ll only ask for payment if you choose to upgrade.'
-    },
-    {
-      q: 'Can I cancel anytime?',
-      a: 'Yes, you can cancel your subscription at any time from your account settings. Your access will continue until the end of your billing period.'
-    },
-    {
-      q: 'How does trip sharing work?',
-      a: 'With the Pro plan ($49/year), you can invite up to 5 household members. They get full app access. Trip owners can share individual trips — shared trips appear in each member\'s trip list.'
+      q: 'What is the Rig Report?',
+      a: 'Add your tow vehicle and caravan and KamperHub checks them against the weight limits that matter, including GVM, GCM, ATM, towing capacity and towball weight. Free shows a result for every check. Pro adds how many kilograms you have to spare or are over, and what to move. It is a guide based on the figures you enter, so confirm on a weighbridge.'
     },
     {
       q: 'What\'s the difference between Explorer and Pro?',
-      a: `Explorer (${explorerYear}) gives you unlimited trips, packing lists, all calculators, travel stats, and the Tow Simulator on your own rig (axle-position slider, view-only on cargo). Pro ($49/year) unlocks the full Tow Simulator — interactive cargo zones, what-if scenarios, the WDH toggle — plus the Weight Compliance Report PDF and Verification Record, expense tracking and budgets, household sharing (up to 5 members), unlimited vehicles and caravans, and full inventory management. The free weight safety check on your own rig is included on every plan, including Free.`
+      a: `Explorer (${explorerYear}) is for trips: save and share as many as you like, link them into journeys, email the itinerary, and use packing lists and the meal planner. Pro ($49/year) adds the detail on your weights: the kilograms behind every check, the fix plan, axle loads and a PDF. It also includes expenses and budgets, pre-departure checklists and household sharing for up to 5.`
+    },
+    {
+      q: 'Does it work with no signal?',
+      a: 'Your saved trips do. When you open KamperHub with signal, trips on the road or starting in the next 30 days are saved on your phone, including stops, bookings and notes. You can write journal posts and add expenses offline, and they send when you are back in range. Planning a new route needs signal.'
+    },
+    {
+      q: 'Can family follow our trip?',
+      a: 'Yes, on every plan. Post notes and photos in your trip journal and share one private link. Family do not need an account, and can choose to get a morning email when you post. Your start and finish are never shown, and there is no live location.'
+    },
+    {
+      q: 'How do I share a trip with someone?',
+      a: 'On Explorer and Pro you can share a trip with anyone who has a KamperHub account, and they can view it in their own app. Pro also has household sharing for up to 5 people, so you can share your garage, trips and inventory.'
     },
     {
       q: 'What vehicles and caravans are supported?',
-      a: 'Our database includes 150+ popular Australian tow vehicles and 160+ caravans with full specifications including weights, towing capacity, and tank sizes. You can also manually enter your own specs if your rig isn\'t listed.'
-    },
-    {
-      q: 'What\'s included in the pre-departure checklist?',
-      a: 'Pre-departure checklists are included in the Pro plan. We\'ve compiled 60+ industry-standard checks across 12 categories: tyres, coupling & hitch, lights, brakes, gas, water, interior security, external security, vehicle checks, safety equipment, documents, and personal items.'
-    },
-    {
-      q: 'How does the Utilities finder work?',
-      a: 'The Utilities page helps you find essential services like potable water fill points, dump stations, LPG refills, public toilets, and laundromats. Search by town or use your current location. Data comes from OpenStreetMap - a free, community-maintained database updated by volunteers worldwide.'
+      a: 'The Australian catalogue has more than 170 tow vehicle models and 440 caravan models, with weights filled in for you. If yours isn\'t listed, you can enter your own figures.'
     },
     {
       q: 'How does the Free Camping finder work?',
-      a: 'Our Free Camping page helps you discover free and low-cost campsites across Australia. Filter by amenities like toilets, water, pet-friendly, powered sites, and caravan-suitable. We use community-sourced data from OpenStreetMap, so you\'re seeing real places that fellow travellers have mapped. You can even add campsites directly to your trip plans.'
-    },
-    {
-      q: 'Is my data secure?',
-      a: 'Absolutely. We use industry-standard encryption and secure authentication. Your data is stored safely and never shared with third parties.'
+      a: 'Search a town or use your location to see campsites and rest areas across Australia, including about 4,000 government rest areas. Filter by toilets, water, pets or caravan access and add a stop to your trip. The data comes from government sources and OpenStreetMap, so check the signs when you arrive.'
     },
     {
       q: 'Is there a mobile app?',
-      a: 'KamperHub is a progressive web app (PWA) that works beautifully on any device. Add it to your home screen for an app-like experience.'
+      a: 'KamperHub runs in your browser on any phone, tablet or computer. Add it to your home screen and it opens like an app. There is nothing to download from an app store.'
+    },
+    {
+      q: 'Can I cancel anytime?',
+      a: 'Yes, from your account settings. You keep access until the end of the period you have paid for.'
+    },
+    {
+      q: 'What happens to my data?',
+      a: 'Your data is sent over an encrypted connection and kept behind your login. We use a few services to run KamperHub, such as Stripe for payments and Google Maps for routes. If you use the itinerary email, your trip details go to our AI provider to write it. Our Privacy Policy explains how we handle your information.'
     },
     {
       q: 'How do I get support?',
-      a: 'Email us at info@kamperhub.com and we\'ll get back to you within 24-48 hours. We\'re real people who love caravanning too!'
+      a: 'Use the chat button in the app or email info@kamperhub.com. We aim to reply within 24 to 48 hours.'
     }
   ];
-
   const APP_URL = 'https://app.kamperhub.com';
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: colors.white }}>
+    <div className="kh-home" style={{ minHeight: '100vh', backgroundColor: colors.white }}>
       {/* FAQPage Schema */}
       <script
         type="application/ld+json"
@@ -334,13 +252,14 @@ export default function LandingPage() {
         top: 0,
         left: 0,
         right: 0,
-        backgroundColor: colors.primary,
+        backgroundColor: colors.cream,
+        borderBottom: `1px solid ${colors.sand}`,
         zIndex: 1000
       }}>
         <div style={{
           maxWidth: '1200px',
           margin: '0 auto',
-          padding: '16px 24px',
+          padding: '12px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
@@ -358,11 +277,11 @@ export default function LandingPage() {
           </div>
 
           {/* Desktop Nav */}
-          <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '22px' }}>
-            <a href="#features" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Features</a>
+          <div className="desktop-nav" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '22px' }}>
+            <a href="#features" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Features</a>
             <a href={`${APP_URL}/find-my-plan`} style={{
-              color: colors.primary,
-              backgroundColor: colors.white,
+              color: colors.white,
+              backgroundColor: '#1f3a2c',
               textDecoration: 'none',
               fontWeight: '700',
               fontSize: '14px',
@@ -374,26 +293,26 @@ export default function LandingPage() {
             }}>
               <Timer size={14} /> 30-Sec Quiz
             </a>
-            <a href="#pricing" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Pricing</a>
-            <a href={`${APP_URL}/blog`} style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Blog</a>
-            <a href={`${APP_URL}/shop`} style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Shop</a>
-            <a href={`${APP_URL}/library`} style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Bookshelf</a>
+            <a href="#pricing" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Pricing</a>
+            <a href={`${APP_URL}/blog`} style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Blog</a>
+            <a href="https://shop.kamperhub.com" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Shop</a>
+            <a href={`${APP_URL}/library`} style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Bookshelf</a>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: '8px' }}>
               <a href={`${APP_URL}/login`} style={{
                 padding: '8px 18px',
-                color: colors.white,
+                color: colors.darkEarth,
                 textDecoration: 'none',
                 fontWeight: '600',
                 fontSize: '15px',
                 borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.35)',
+                border: '1px solid #a68b6a',
               }}>
                 Log In
               </a>
               <a href={`${APP_URL}/signup`} style={{
                 padding: '8px 18px',
-                backgroundColor: colors.white,
-                color: colors.primary,
+                backgroundColor: '#1f3a2c',
+                color: colors.white,
                 textDecoration: 'none',
                 fontWeight: '700',
                 fontSize: '15px',
@@ -409,25 +328,27 @@ export default function LandingPage() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="mobile-menu-btn"
-              style={{ padding: '8px', backgroundColor: 'transparent', border: 'none', cursor: 'pointer', color: colors.white }}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              style={{ padding: '8px', backgroundColor: 'transparent', border: 'none', cursor: 'pointer', color: colors.darkEarth }}
             >
-              {mobileMenuOpen ? <X size={24} color={colors.white} /> : <Menu size={24} color={colors.white} />}
+              {mobileMenuOpen ? <X size={24} color={colors.darkEarth} /> : <Menu size={24} color={colors.darkEarth} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(255,255,255,0.2)', backgroundColor: colors.primary }}>
-            <a href="#features" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.white, textDecoration: 'none' }}>Features</a>
+          <div style={{ padding: '16px 24px', borderTop: '1px solid #e8dcc4', backgroundColor: colors.cream }}>
+            <a href="#features" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Features</a>
             <a href={`${APP_URL}/find-my-plan`} style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
               margin: '8px 0',
               padding: '8px 16px',
-              color: colors.primary,
-              backgroundColor: colors.white,
+              color: colors.white,
+              backgroundColor: '#1f3a2c',
               textDecoration: 'none',
               fontWeight: '700',
               borderRadius: '100px',
@@ -435,27 +356,27 @@ export default function LandingPage() {
             }}>
               <Timer size={16} /> 30-Sec Quiz
             </a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.white, textDecoration: 'none' }}>Pricing</a>
-            <a href={`${APP_URL}/blog`} style={{ display: 'block', padding: '12px 0', color: colors.white, textDecoration: 'none' }}>Blog</a>
-            <a href={`${APP_URL}/shop`} style={{ display: 'block', padding: '12px 0', color: colors.white, textDecoration: 'none' }}>Shop</a>
-            <a href={`${APP_URL}/library`} style={{ display: 'block', padding: '12px 0', color: colors.white, textDecoration: 'none' }}>Bookshelf</a>
+            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Pricing</a>
+            <a href={`${APP_URL}/blog`} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Blog</a>
+            <a href="https://shop.kamperhub.com" style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Shop</a>
+            <a href={`${APP_URL}/library`} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Bookshelf</a>
             <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
               <a href={`${APP_URL}/login`} style={{
                 flex: 1,
                 padding: '12px',
                 textAlign: 'center' as const,
-                color: colors.white,
+                color: colors.darkEarth,
                 textDecoration: 'none',
                 fontWeight: '600',
-                border: '1px solid rgba(255,255,255,0.35)',
+                border: '1px solid #a68b6a',
                 borderRadius: '8px',
               }}>Log In</a>
               <a href={`${APP_URL}/signup`} style={{
                 flex: 1,
                 padding: '12px',
                 textAlign: 'center' as const,
-                backgroundColor: colors.white,
-                color: colors.primary,
+                backgroundColor: '#1f3a2c',
+                color: colors.white,
                 textDecoration: 'none',
                 fontWeight: '700',
                 borderRadius: '8px',
@@ -465,325 +386,16 @@ export default function LandingPage() {
         )}
       </nav>
 
-      {/* Hero Section */}
-      <section style={{
-        paddingTop: '120px',
-        paddingBottom: '80px',
-        background: `linear-gradient(180deg, ${colors.cream} 0%, ${colors.white} 100%)`
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
-          <h1 style={{
-            fontSize: 'clamp(36px, 6vw, 56px)',
-            fontWeight: '800',
-            color: colors.gray[900],
-            marginBottom: '24px',
-            lineHeight: '1.1'
-          }}>
-            Plan Your Trip.<br />
-            <span style={{ color: colors.primary }}>Hit the Road with Confidence.</span>
-          </h1>
-          <p style={{
-            fontSize: '18px',
-            color: colors.gray[600],
-            maxWidth: '600px',
-            margin: '0 auto 40px',
-            lineHeight: '1.6'
-          }}>
-            Check whether your rig is within its weight limits — free, on your own vehicle and caravan. Then plan trips, run scenarios, and travel with confidence.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <a href={`${APP_URL}/find-my-plan`} style={{
-                padding: '16px 32px',
-                backgroundColor: colors.accent,
-                color: colors.white,
-                textDecoration: 'none',
-                fontWeight: '700',
-                borderRadius: '12px',
-                fontSize: '18px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                boxShadow: '0 6px 20px rgba(201, 123, 93, 0.35)',
-                position: 'relative',
-              }}>
-                <Timer size={22} />
-                Take the 30-Second Quiz
-                <ArrowRight size={20} />
-              </a>
-              <a href={`${APP_URL}/signup?redirect=/weights`} style={{
-                padding: '16px 32px',
-                backgroundColor: colors.primary,
-                color: colors.white,
-                textDecoration: 'none',
-                fontWeight: '600',
-                borderRadius: '12px',
-                fontSize: '18px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(56, 102, 65, 0.3)',
-              }}>
-                Check My Weights Free
-                <ArrowRight size={20} />
-              </a>
-            </div>
-            <p style={{
-              color: colors.gray[500],
-              fontSize: '14px',
-              margin: '0',
-              maxWidth: '520px',
-              textAlign: 'center',
-              lineHeight: '1.5',
-            }}>
-              KamperHub is a wizard-style app — we walk you through each decision. Start with a quick quiz to see the plan that fits your setup.
-            </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px', color: colors.gray[500], fontSize: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Check size={16} color={colors.primary} /> No credit card required
-              </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Check size={16} color={colors.primary} /> Cancel anytime
-              </span>
-            </div>
-          </div>
+      <HomeHero />
 
-          {/* Social Proof */}
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: '24px',
-            marginTop: '40px',
-            padding: '20px 0',
-            borderTop: `1px solid ${colors.sand}`,
-            borderBottom: `1px solid ${colors.sand}`,
-          }}>
-            {[
-              { value: '150+', label: 'Tow Vehicles' },
-              { value: '160+', label: 'Caravans' },
-              { value: 'LIVE', label: 'Fuel Pricing' },
-              { value: '60+', label: 'Safety Checks' },
-            ].map((stat, i) => (
-              <div key={i} style={{ textAlign: 'center', minWidth: '100px' }}>
-                <div style={{ fontSize: '24px', fontWeight: '800', color: colors.primary }}>{stat.value}</div>
-                <div style={{ fontSize: '13px', color: colors.gray[500] }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
+      <HomeShowcase />
 
-          {/* Hero Video */}
-          <div style={{
-            marginTop: '48px',
-            maxWidth: '500px',
-            margin: '48px auto 0',
-            borderRadius: '16px',
-            overflow: 'hidden',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
-            border: '1px solid rgba(0,0,0,0.08)'
-          }}>
-            <video
-              controls
-              playsInline
-              poster="/videos/video-thumbnail.png"
-              style={{ width: '100%', height: 'auto', display: 'block' }}
-            >
-              <source src="/videos/KamperHub_Landing_Page_Video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
-
-      {/* Proof Strip — what the hero promises, linked to real pages */}
-      <section style={{
-        padding: '48px 0 64px',
-        backgroundColor: colors.white,
-      }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px' }}>
-          <p style={{
-            textAlign: 'center',
-            fontSize: '13px',
-            fontWeight: '700',
-            color: colors.gray[500],
-            textTransform: 'uppercase',
-            letterSpacing: '1.5px',
-            margin: '0 0 32px',
-          }}>
-            What makes KamperHub different
-          </p>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px',
-          }}>
-            {[
-              {
-                icon: Scale,
-                tone: colors.tone.sage,
-                title: 'Free Weight Safety Check',
-                caption: 'Check whether your rig is within its weight limits — free, on your own vehicle and caravan. Gauges, axle loads, tyre pressures, and the why behind every number.',
-                linkText: 'Try the weight calculator',
-                href: '/caravan-towing-weight-calculator',
-              },
-              {
-                icon: Gauge,
-                tone: colors.tone.clay,
-                title: 'Tow Simulator (Pro)',
-                caption: "Need to find a setup that passes? Move cargo between zones, set fuel and water levels, run what-if scenarios. Free preview on a sample rig.",
-                linkText: 'See the simulator',
-                href: '/tow-simulator',
-              },
-              {
-                icon: Fuel,
-                tone: colors.tone.teal,
-                title: 'Real-Time Fuel Prices',
-                caption: 'Plan fuel stops with live pump prices along your route. Your budget matches what you\'ll actually pay — not yesterday\'s guess.',
-                linkText: 'See the trip planner',
-                href: '/caravan-trip-planner',
-              },
-            ].map((tile, i) => (
-              <a key={i} href={tile.href} style={{
-                display: 'block',
-                backgroundColor: colors.white,
-                borderRadius: '16px',
-                border: `1px solid ${colors.sand}`,
-                overflow: 'hidden',
-                textDecoration: 'none',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-                transition: 'transform 0.15s, box-shadow 0.15s',
-              }}>
-                <div style={{
-                  aspectRatio: '16 / 9',
-                  backgroundColor: tile.tone.tint,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderBottom: `1px solid ${colors.sand}`,
-                }}>
-                  <div style={{
-                    width: '80px',
-                    height: '80px',
-                    borderRadius: '20px',
-                    backgroundColor: colors.white,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 4px 14px rgba(0,0,0,0.08)',
-                  }}>
-                    <tile.icon size={40} color={tile.tone.icon} />
-                  </div>
-                </div>
-                <div style={{ padding: '20px 24px 22px' }}>
-                  <h3 style={{
-                    fontSize: '17px',
-                    fontWeight: '700',
-                    color: colors.gray[900],
-                    margin: '0 0 8px',
-                  }}>
-                    {tile.title}
-                  </h3>
-                  <p style={{
-                    fontSize: '14px',
-                    color: colors.gray[500],
-                    lineHeight: '1.55',
-                    margin: '0 0 14px',
-                  }}>
-                    {tile.caption}
-                  </p>
-                  <span style={{
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    color: tile.tone.ink,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}>
-                    {tile.linkText}
-                    <ArrowRight size={14} />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeWhatsNew />
 
       {/* Tutorial videos — click-to-play, nothing loads from YouTube until play */}
       <TutorialVideos />
 
-      {/* Features Section */}
-      <section id="features" style={{ padding: '80px 0', backgroundColor: colors.white }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <h2 style={{ fontSize: '32px', fontWeight: '700', textAlign: 'center', marginBottom: '16px', color: colors.gray[900] }}>
-            Everything You Need for Stress-Free Caravan Travel
-          </h2>
-          <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '48px', fontSize: '18px' }}>
-            All the tools you need in one place
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-            {features.map((feature, index) => (
-              <div key={index} style={{
-                backgroundColor: colors.white,
-                borderRadius: '16px',
-                padding: '28px',
-                border: `1px solid ${colors.sand}`,
-                boxShadow: '0 1px 3px rgba(61,50,41,0.05)',
-              }}>
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  backgroundColor: feature.tone.tint,
-                  borderRadius: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '16px'
-                }}>
-                  <feature.icon size={24} color={feature.tone.icon} />
-                </div>
-                <h3 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '8px', color: colors.gray[900] }}>
-                  {feature.title}
-                </h3>
-                <p style={{ color: colors.gray[600], lineHeight: '1.6', fontSize: '15px', margin: 0 }}>
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Calculator Tools */}
-      <section style={{ padding: '80px 0', backgroundColor: colors.white }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <h2 style={{ fontSize: '32px', fontWeight: '700', textAlign: 'center', marginBottom: '16px', color: colors.gray[900] }}>
-            Powerful Tools at Your Fingertips
-          </h2>
-          <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '48px', fontSize: '18px' }}>
-            11 purpose-built calculators for caravan travellers
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
-            {calculators.map((calc, index) => (
-              <div key={index} style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '12px 20px',
-                backgroundColor: colors.cream,
-                border: `1px solid ${colors.sand}`,
-                borderRadius: '100px',
-                fontSize: '14px',
-                fontWeight: '500',
-                color: colors.gray[700]
-              }}>
-                <calc.icon size={18} color={colors.tone.sage.icon} />
-                {calc.name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeVoices />
 
       {/* Tools & Guides Section */}
       <section style={{ padding: '80px 0', backgroundColor: colors.cream }}>
@@ -791,35 +403,39 @@ export default function LandingPage() {
           <h2 style={{ fontSize: '32px', fontWeight: '700', textAlign: 'center', marginBottom: '16px', color: colors.gray[900] }}>
             Free Tools &amp; Guides
           </h2>
-          <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '48px', fontSize: '18px' }}>
-            Expert resources to help you tow safely and travel with confidence.
+          <p style={{ textAlign: 'center', color: colors.gray[500], margin: '0 auto 40px', fontSize: '18px', maxWidth: '640px', lineHeight: 1.6 }}>
+            Guides and calculators to help you load, tow and camp with confidence.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px' }}>
             {[
-              { title: 'Weight Calculator', description: 'Check your GVM, ATM, GCM, towing capacity and towball weight against manufacturer limits — free.', href: '/caravan-towing-weight-calculator', icon: Scale, tone: colors.tone.sage },
-              { title: 'Tow Simulator (Pro)', description: 'Move cargo between zones, set fuel and water levels, slide the axle and run scenarios until your rig passes. Free preview on a sample rig; full edit unlocks with Pro.', href: '/tow-simulator', icon: Gauge, tone: colors.tone.clay },
-              { title: 'Trip Planner', description: 'Plan routes with fuel stops, weather forecasts, free camping, packing lists and budgets.', href: '/caravan-trip-planner', icon: Map, tone: colors.tone.teal },
-              { title: 'Weight Distribution Guide', description: 'Learn where to place heavy, medium and light items in your caravan for safe, stable towing.', href: '/caravan-weight-distribution-guide', icon: Package, tone: colors.tone.sage },
-              { title: 'Overweight Fines by State', description: 'State-by-state penalties, roadside inspection process, and the insurance risk most people don\'t know about.', href: '/caravan-overweight-fines-australia', icon: AlertTriangle, tone: colors.tone.clay },
-              { title: 'Power System Planner', description: 'Calculate your daily power usage, size solar panels and batteries, and design a complete off-grid electrical system for your caravan.', href: 'https://app.kamperhub.com/tools/solar', icon: Battery, tone: colors.tone.teal },
-            ].map((tool, i) => (
-              <a key={i} href={tool.href} style={{
-                display: 'block', padding: '24px', backgroundColor: colors.white, borderRadius: '12px',
-                textDecoration: 'none', transition: 'box-shadow 0.2s',
-                border: `1px solid ${colors.sand}`,
-                boxShadow: '0 1px 3px rgba(61,50,41,0.05)',
+              { title: 'Weight calculator', description: 'Check GVM, ATM, GCM and towball weight', href: '/caravan-towing-weight-calculator', icon: Scale, tone: colors.tone.sage },
+              { title: 'Tow Simulator', description: 'See what happens when you move the load', href: '/tow-simulator', icon: Gauge, tone: colors.tone.clay },
+              { title: 'Trip planner', description: 'Route, fuel stops, weather and budget', href: '/caravan-trip-planner', icon: Map, tone: colors.tone.teal },
+              { title: 'Weight distribution guide', description: 'Where the heavy things should go', href: '/caravan-weight-distribution-guide', icon: Package, tone: colors.tone.sage },
+              { title: 'Overweight fines by state', description: 'Penalties, inspections and insurance', href: '/caravan-overweight-fines-australia', icon: AlertTriangle, tone: colors.tone.clay },
+              { title: 'Power System Planner', description: 'Size your solar panels and batteries', href: `${APP_URL}/tools/solar`, icon: Battery, tone: colors.tone.teal },
+            ].map((tool) => (
+              <a key={tool.href} href={tool.href} style={{
+                display: 'flex', alignItems: 'center', gap: '14px', padding: '16px', backgroundColor: colors.white,
+                borderRadius: '12px', textDecoration: 'none', border: `1px solid ${colors.sand}`,
               }}>
                 <div style={{
-                  width: '44px', height: '44px', borderRadius: '12px', marginBottom: '14px',
+                  width: '44px', height: '44px', borderRadius: '12px', flexShrink: 0,
                   backgroundColor: tool.tone.tint, display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
                   <tool.icon size={22} color={tool.tone.icon} />
                 </div>
-                <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.gray[900], marginBottom: '8px' }}>{tool.title}</h3>
-                <p style={{ fontSize: '15px', color: colors.gray[500], lineHeight: '1.6', margin: 0 }}>{tool.description}</p>
+                <div>
+                  <h3 style={{ fontSize: '16px', fontWeight: '700', color: colors.gray[900], marginBottom: '2px' }}>{tool.title}</h3>
+                  <p style={{ fontSize: '14px', color: colors.gray[500], lineHeight: '1.45', margin: 0 }}>{tool.description}</p>
+                </div>
               </a>
             ))}
           </div>
+          <p style={{ textAlign: 'center', color: colors.gray[500], fontSize: '15px', lineHeight: 1.6, margin: '28px auto 0', maxWidth: '760px' }}>
+            Also in the app: tyre pressures, fridge, gas, water and travel time calculators, packing lists, pre-departure checks,
+            expenses and budgets, public toilets and dump points.
+          </p>
         </div>
       </section>
 
@@ -827,7 +443,7 @@ export default function LandingPage() {
       <section id="pricing" style={{ padding: '80px 0', backgroundColor: colors.white }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px' }}>
           <h2 style={{ fontSize: '32px', fontWeight: '700', textAlign: 'center', marginBottom: '16px', color: colors.gray[900] }}>
-            Simple, Transparent Pricing
+            Pick the plan that fits
           </h2>
           <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '24px', fontSize: '18px' }}>
             Start free, upgrade when you need more
@@ -857,7 +473,7 @@ export default function LandingPage() {
                 Not sure which plan fits your setup?
               </p>
               <p style={{ fontSize: '13px', color: colors.slate, margin: 0, lineHeight: '1.4' }}>
-                Answer 6 quick questions — we'll match you to the right plan.
+                Answer 6 quick questions and we'll match you to a plan.
               </p>
             </div>
             <a href={`${APP_URL}/find-my-plan`} style={{
@@ -874,7 +490,7 @@ export default function LandingPage() {
               whiteSpace: 'nowrap',
             }}>
               <Timer size={16} />
-              Take the 30-Sec Quiz
+              Take the quiz
               <ArrowRight size={16} />
             </a>
           </div>
@@ -915,6 +531,7 @@ export default function LandingPage() {
                     fontWeight: '700',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
+                    whiteSpace: 'nowrap',
                   }}>
                     {plan.badge}
                   </div>
@@ -948,8 +565,9 @@ export default function LandingPage() {
                   {plan.features.map((feature, fi) => (
                     <li key={fi} style={{
                       display: 'flex',
-                      alignItems: 'center',
+                      alignItems: 'flex-start',
                       gap: '10px',
+                      lineHeight: '1.45',
                       padding: '6px 0',
                       fontSize: '14px',
                     }}>
@@ -957,7 +575,7 @@ export default function LandingPage() {
                         <span style={{ color: plan.color, fontWeight: '600', fontSize: '13px' }}>{feature}</span>
                       ) : (
                         <>
-                          <Check size={16} color={plan.color} style={{ flexShrink: 0 }} />
+                          <Check size={16} color={plan.color} style={{ flexShrink: 0, marginTop: '2px' }} />
                           <span style={{ color: colors.gray[700] }}>{feature}</span>
                         </>
                       )}
@@ -1052,7 +670,7 @@ export default function LandingPage() {
             ))}
           </div>
           <p style={{ fontSize: '14px', color: '#6b7280', textAlign: 'center', marginTop: '16px' }}>
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
         </div>
       </section>
@@ -1181,10 +799,10 @@ export default function LandingPage() {
       }}>
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
           <h2 style={{ fontSize: '36px', fontWeight: '700', color: colors.white, marginBottom: '16px' }}>
-            Ready to Plan Your Next Adventure?
+            See how your rig checks out
           </h2>
           <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.85)', marginBottom: '32px' }}>
-            Sign up free — no credit card required
+            Add your vehicle and caravan and get your free Rig Report.
           </p>
           <a href={`${APP_URL}/signup`} style={{
             display: 'inline-flex',
@@ -1198,8 +816,23 @@ export default function LandingPage() {
             borderRadius: '12px',
             fontSize: '18px'
           }}>
-            Get Started Free
+            Get my free Rig Report
             <ArrowRight size={20} />
+          </a>
+        </div>
+      </section>
+
+      {/* Shop strip */}
+      <section style={{ padding: '40px 0', backgroundColor: colors.cream }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
+          <div style={{ flex: '1 1 400px' }}>
+            <h3 style={{ color: colors.darkEarth, fontSize: '22px', fontWeight: '700', margin: '0 0 6px' }}>The KamperHub Shop</h3>
+            <p style={{ color: colors.slate, fontSize: '15px', margin: 0, lineHeight: '1.5' }}>
+              Caravan and camping gear, delivered Australia-wide. Add what you buy to your KamperHub gear, weight included.
+            </p>
+          </div>
+          <a href="https://shop.kamperhub.com" style={{ padding: '12px 24px', backgroundColor: '#1f3a2c', color: colors.white, textDecoration: 'none', fontWeight: '700', borderRadius: '10px', fontSize: '15px', display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
+            Visit the shop <ArrowRight size={16} />
           </a>
         </div>
       </section>
@@ -1232,7 +865,7 @@ export default function LandingPage() {
               letterSpacing: '1px',
               marginBottom: '10px',
             }}>
-              New Podcast
+              Podcast
             </div>
             <h3 style={{ color: colors.white, fontSize: '22px', fontWeight: '700', margin: '0 0 6px' }}>
               The KamperHub Podcast
@@ -1287,7 +920,7 @@ export default function LandingPage() {
                 <a href="#features" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Features</a>
                 <a href="#pricing" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Pricing</a>
                 <a href={`${APP_URL}/free-camping`} style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Free Camping</a>
-                <a href={`${APP_URL}/shop`} style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Shop</a>
+                <a href="https://shop.kamperhub.com" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Shop</a>
               </div>
               <div>
                 <h4 style={{ color: colors.white, fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>Tools &amp; Guides</h4>
@@ -1338,13 +971,36 @@ export default function LandingPage() {
 
       {/* CSS for responsive nav */}
       <style jsx global>{`
-        @media (min-width: 768px) {
+        @media (min-width: 960px) {
           .desktop-nav { display: flex !important; }
           .mobile-menu-btn { display: none !important; }
         }
-        @media (max-width: 767px) {
+        @media (max-width: 959px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: block !important; }
+        }
+        @media (max-width: 600px) { .kh-cta { width: 100%; } }
+        .kh-hero, .kh-row, .kh-voices { display: grid; gap: 44px; align-items: center; }
+        .kh-new { display: grid; gap: 14px; }
+        @media (min-width: 860px) {
+          .kh-hero { grid-template-columns: 1.25fr 1fr; gap: 56px; }
+          .kh-row { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+          .kh-row-flip > div:first-child { order: 2; }
+          .kh-voices { grid-template-columns: 300px 1fr; gap: 64px; }
+          .kh-new { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        }
+        @media (min-width: 1100px) { .kh-new { grid-template-columns: repeat(3, 1fr); } }
+        /* Phones: show the top of each app screen, not all of it, so the page stays short. */
+        @media (max-width: 859px) {
+          .kh-phone { max-height: 400px; max-width: 280px !important; }
+          .kh-home > section { padding-top: 48px !important; padding-bottom: 48px !important; }
+          .kh-home > section.kh-top { padding-top: 70px !important; padding-bottom: 0 !important; }
+          .kh-hero { padding: 36px 24px 44px !important; gap: 32px; }
+          .kh-row, .kh-voices { gap: 28px; }
+          .kh-voices video { max-width: 230px !important; }
+          /* Videos swipe sideways instead of stacking. */
+          .kh-videos { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px !important; padding-bottom: 10px; }
+          .kh-videos > * { flex: 0 0 82%; scroll-snap-align: start; }
         }
       `}</style>
     </div>

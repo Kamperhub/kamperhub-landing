@@ -19,7 +19,7 @@ const socialLinks = [
   { name: 'Facebook Group', handle: 'KamperHub Travel Companion', url: 'https://www.facebook.com/groups/kamperhub', color: '#1877F2', description: 'Our main community hub - ask questions, share photos, get advice from fellow travellers', primary: true },
   { name: 'Instagram', handle: '@kamperhub', url: 'https://www.instagram.com/kamperhub', color: '#E4405F', description: 'Travel inspiration and tips' },
   { name: 'YouTube', handle: 'KamperHub', url: 'https://www.youtube.com/@kamperhub', color: '#FF0000', description: 'How-to videos and destination guides' },
-  { name: 'Facebook Page', handle: 'KamperHub', url: 'https://www.facebook.com/kamperhub', color: '#1877F2', description: 'Official updates and announcements' },
+  { name: 'Facebook Page', handle: 'KamperHub', url: 'https://www.facebook.com/profile.php?id=61577280351290', color: '#1877F2', description: 'Official updates and announcements' },
 ];
 
 const guidelines = [

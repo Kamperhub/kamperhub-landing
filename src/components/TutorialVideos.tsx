@@ -156,7 +156,7 @@ export default function TutorialVideos() {
         <p style={{ textAlign: 'center', color: muted, margin: '0 auto 48px', fontSize: '18px', maxWidth: '640px' }}>
           Short step-by-step videos. Set up your rig and plan your first trip in a few minutes.
         </p>
-        <div style={{
+        <div className="kh-videos" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '24px',
