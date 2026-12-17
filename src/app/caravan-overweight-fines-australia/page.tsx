@@ -121,7 +121,7 @@ export default function CaravanOverweightFinesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Nav */}
-      <nav style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
+      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -145,7 +145,7 @@ export default function CaravanOverweightFinesPage() {
             result in penalties during roadside weight checks.
           </p>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: March 2026
           </p>
           <a href={`${APP_URL}/signup?redirect=/weights`} style={{
             display: 'inline-block', padding: '16px 40px', backgroundColor: colors.primary, color: colors.white,
@@ -171,8 +171,8 @@ export default function CaravanOverweightFinesPage() {
             Always check your state&apos;s current road transport legislation for the latest penalties.
           </p>
 
-          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px' }}>
+          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflowX: 'auto' }}>
+            <table className="guide-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px' }}>
               <thead>
                 <tr style={{ backgroundColor: colors.primary }}>
                   <th style={{ padding: '14px 16px', textAlign: 'left', color: colors.white, fontWeight: '600' }}>State</th>

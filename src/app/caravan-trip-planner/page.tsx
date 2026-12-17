@@ -41,7 +41,7 @@ function buildFaqs() {
   return [
   {
     question: 'Is the KamperHub trip planner free?',
-    answer: `The route planner is available on the free plan, including route mapping, weather forecasts, and the free camping finder. Unlimited trip saving, packing lists, trip budgets, and expense tracking are available on the Explorer (${explorerPriceLabel('year')}) and Pro ($49/year) plans.`,
+    answer: `The route planner is available on the free plan, including route mapping, weather forecasts, and the free camping finder. You can plan a route of any length and save one trip with up to 3 stops, counting the start and finish. Explorer (${explorerPriceLabel('year')}) adds unlimited saved trips, packing lists and the meal planner. Pro ($49/year) adds trip budgets and expense tracking.`,
   },
   {
     question: 'Does KamperHub work for outback and remote travel?',
@@ -57,7 +57,7 @@ function buildFaqs() {
   },
   {
     question: 'Can I share my trip plan with my travel partner?',
-    answer: 'Yes. Trip summaries can be shared via email directly from the app. The summary includes your route, waypoints, overnight stops, weather forecast, and key trip statistics. Household members on the Pro plan can also access shared trips within the app.',
+    answer: 'Yes, on Explorer and Pro. Trip summaries can be shared via email directly from the app. The summary includes your route, waypoints, overnight stops, weather forecast, and key trip statistics. You can also share a trip with anyone who has a KamperHub account, and they can view it in their own app.',
   },
   {
     question: 'How does fatigue management work?',
@@ -121,7 +121,7 @@ export default function CaravanTripPlannerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
 
       {/* Nav */}
-      <nav style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
+      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -146,7 +146,7 @@ export default function CaravanTripPlannerPage() {
             free camping, packing lists and budgets, all in one app.
           </p>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: December 2026
           </p>
           <a href={`${APP_URL}/signup?redirect=/route-planner`} style={{
             display: 'inline-block', padding: '16px 40px', backgroundColor: colors.primary, color: colors.white,
@@ -307,8 +307,8 @@ export default function CaravanTripPlannerPage() {
             What&apos;s Included
           </h2>
 
-          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '16px' }}>
+          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflowX: 'auto' }}>
+            <table className="guide-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '16px' }}>
               <thead>
                 <tr style={{ backgroundColor: colors.primary }}>
                   <th style={{ padding: '16px 20px', textAlign: 'left', color: colors.white, fontWeight: '600' }}>Feature</th>
@@ -322,14 +322,18 @@ export default function CaravanTripPlannerPage() {
                   ['Route planner', '✅', '✅', '✅'],
                   ['Free camping finder', '✅', '✅', '✅'],
                   ['Weather forecasts', '✅', '✅', '✅'],
-                  ['Fuel calculators', '✅', '✅', '✅'],
-                  ['Unlimited saved trips', '—', '✅', '✅'],
+                  ['Trip journal & Follow along', '✅', '✅', '✅'],
+                  ['Trips saved for no signal', '✅', '✅', '✅'],
+                  ['Fuel & trip cost calculators', '—', '✅', '✅'],
+                  ['Saved trips', '1', 'Unlimited', 'Unlimited'],
                   ['Packing lists (50+ templates)', '—', '✅', '✅'],
-                  ['Traveller profiles', '—', '✅', '✅'],
+                  ['Meal planner & grocery list', '—', '✅', '✅'],
+                  ['Itinerary emailed to travellers', '—', '✅', '✅'],
+                  ['Traveller profiles', '1', '2', 'Unlimited'],
                   ['Trip budgets & expenses', '—', '—', '✅'],
                   ['Pre-departure checklists', '—', '—', '✅'],
-                  ['Weight compliance', '—', '—', '✅'],
-                  ['Tow simulator', '—', '—', '✅'],
+                  ['Rig Report (weight checks)', 'Results', 'Results', 'Results + figures'],
+                  ['Tow simulator', 'Read-only', '✅', '✅'],
                   ['Household sharing (up to 5)', '—', '—', '✅'],
                 ].map(([feature, free, explorer, pro], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid #e5e5e5' }}>

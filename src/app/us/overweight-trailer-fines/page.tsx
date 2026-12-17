@@ -120,7 +120,7 @@ export default function OverweightTrailerFinesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Nav */}
-      <nav style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
+      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -139,7 +139,7 @@ export default function OverweightTrailerFinesPage() {
             RV and Trailer Weight Laws in the United States — What You Need to Know
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: March 2026
           </p>
           <p style={{ fontSize: '20px', color: colors.slate, marginBottom: '32px', lineHeight: '1.6' }}>
             Yes, towing an overweight RV or trailer can be illegal in the United States. While enforcement varies
@@ -169,8 +169,8 @@ export default function OverweightTrailerFinesPage() {
             <strong>Disclaimer:</strong> These figures are indicative. Check your state&apos;s current regulations for the latest penalties.
           </p>
 
-          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px' }}>
+          <div style={{ backgroundColor: colors.cream, borderRadius: '12px', overflowX: 'auto' }}>
+            <table className="guide-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '15px' }}>
               <thead>
                 <tr style={{ backgroundColor: colors.primary }}>
                   <th style={{ padding: '14px 16px', textAlign: 'left', color: colors.white, fontWeight: '600' }}>State</th>

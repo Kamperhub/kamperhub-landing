@@ -139,7 +139,7 @@ export default function USTowingWeightCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
 
       {/* Nav */}
-      <nav style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
+      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -158,7 +158,7 @@ export default function USTowingWeightCalculatorPage() {
             RV Towing Weight Calculator — Can My Truck or SUV Tow This Trailer?
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: March 2026
           </p>
           <p style={{ fontSize: '20px', color: colors.slate, marginBottom: '32px', lineHeight: '1.6' }}>
             Check if your truck can safely tow your trailer — for free. Our calculator checks your GVWR, GCWR,

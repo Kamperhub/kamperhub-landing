@@ -163,7 +163,7 @@ export default function CaravanTowingWeightCalculatorPage() {
       />
 
       {/* Nav */}
-      <nav style={{
+      <nav className="guide-nav" style={{
         backgroundColor: colors.primary,
         padding: '16px 24px',
       }}>
@@ -223,7 +223,7 @@ export default function CaravanTowingWeightCalculatorPage() {
             towing capacity and towball weight against manufacturer limits — for free, in under two minutes.
           </p>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: March 2026
           </p>
           {/* Embedded tow check widget — prominent placement */}
           <div style={{

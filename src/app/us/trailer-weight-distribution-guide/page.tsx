@@ -128,7 +128,7 @@ export default function TrailerWeightDistributionGuidePage() {
       />
 
       {/* Nav */}
-      <nav style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
+      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -147,7 +147,7 @@ export default function TrailerWeightDistributionGuidePage() {
             RV Weight Distribution Guide — How to Load Your Trailer for Safe Towing
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: December 2026
           </p>
           <p style={{ fontSize: '20px', color: colors.slate, marginBottom: '32px', lineHeight: '1.6' }}>
             How you load your travel trailer matters more than how much you load it. Poor weight distribution is the leading
@@ -472,7 +472,7 @@ export default function TrailerWeightDistributionGuidePage() {
               <p style={{ fontSize: '15px', color: colors.slate, lineHeight: '1.6', margin: 0 }}>
                 Weight behind the axle reduces tongue weight percentage. Drop below 10% and you enter dangerous sway territory —
                 the leading cause of trailer accidents. The <Link href="/us/tow-simulator" style={{ color: colors.primary, fontWeight: '600' }}>tow simulator</Link> shows
-                your sway risk as you experiment with cargo placement (Pro plan; Free users see a sample rig).
+                your sway risk as you experiment with cargo placement (Pro plan; Free shows your own rig, read-only).
               </p>
             </div>
             <div style={{ padding: '24px', backgroundColor: colors.white, borderRadius: '12px', borderLeft: `4px solid ${colors.accent}` }}>
@@ -526,7 +526,7 @@ export default function TrailerWeightDistributionGuidePage() {
           </h2>
           <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.85)', marginBottom: '32px', lineHeight: '1.6' }}>
             KamperHub&apos;s tow simulator lets you place cargo in loading zones and see the effect on tongue weight,
-            sway risk, and compliance — all before you pack the trailer. Free preview on a sample rig; full setup with Pro.
+            sway risk, and compliance — all before you pack the trailer. Free shows your own rig, read-only; move the load around with Pro.
           </p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={`${APP_URL}/signup?redirect=/tow-simulator`} style={{ display: 'inline-block', padding: '16px 40px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '700', borderRadius: '12px', fontSize: '20px' }}>

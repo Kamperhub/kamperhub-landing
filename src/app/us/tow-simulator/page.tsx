@@ -59,7 +59,7 @@ function buildFaqs() {
   },
   {
     question: 'How is the tow simulator different from a weight calculator?',
-    answer: `A weight calculator checks whether your totals (GVWR, trailer GVWR, GCWR) are within limits — it gives you a pass or fail. The tow simulator goes deeper: it models weight distribution across cargo zones (front, middle, rear of the trailer), shows how your loading affects tongue weight percentage, displays sway risk indicators, and lets you move items between zones to see the impact in real time. Think of the calculator as a scale check, and the simulator as a full loading analysis. Free users see a read-only sample rig; Explorer (${explorerPriceLabel('year')}) unlocks the simulator on your own rig with the axle position slider; Pro ($49/year) adds interactive cargo zone editing, scenarios and the weight distribution hitch toggle.`,
+    answer: `A weight calculator checks whether your totals (GVWR, trailer GVWR, GCWR) are within limits — it gives you a pass or fail. The tow simulator goes deeper: it models weight distribution across cargo zones (front, middle, rear of the trailer), shows how your loading affects tongue weight percentage, displays sway risk indicators, and lets you move items between zones to see the impact in real time. Think of the calculator as a scale check, and the simulator as a full loading analysis. Free shows your own rig, read-only; Explorer (${explorerPriceLabel('year')}) lets you change the setup with the axle position slider; Pro ($49/year) adds interactive cargo zone editing, scenarios and the weight distribution hitch toggle.`,
   },
   {
     question: 'When should I use the tow simulator?',
@@ -75,7 +75,7 @@ function buildFaqs() {
   },
   {
     question: 'Is the tow simulator free?',
-    answer: `The tow simulator is tiered. The free plan includes the full compliance dashboard (GVWR, trailer GVWR, GCWR, towing capacity, tongue weight percentage, sway risk, GCWR donut) on a read-only sample rig so you can see exactly what the simulator does before subscribing. Explorer (${explorerPriceLabel('year')}) unlocks the simulator on your own rig — wizard setup from your garage, axle position slider, and saved scenarios. Pro ($49/year) adds interactive cargo zone editing (move items between front, middle and rear), the weight distribution hitch toggle, the Weight Compliance Report PDF, and unlimited scenarios.`,
+    answer: `The tow simulator is tiered. The free plan includes the full compliance dashboard (GVWR, trailer GVWR, GCWR, towing capacity, tongue weight percentage, sway risk, GCWR donut) on your own rig, read-only, or on a sample rig until you add yours. Explorer (${explorerPriceLabel('year')}) lets you build and save your own setups, with wizard setup from your garage and the axle position slider. Pro ($49/year) adds interactive cargo zone editing (move items between front, middle and rear), the weight distribution hitch toggle, the Weight Compliance Report PDF, and unlimited scenarios.`,
   },
   ];
 }
@@ -142,7 +142,7 @@ export default function TowSimulatorPage() {
       />
 
       {/* Nav */}
-      <nav style={{
+      <nav className="guide-nav" style={{
         backgroundColor: colors.primary,
         padding: '16px 24px',
       }}>
@@ -192,7 +192,7 @@ export default function TowSimulatorPage() {
             Tow Simulator — Check If Your Truck Can Safely Tow Your RV or Trailer
           </h1>
           <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '32px' }}>
-            Last updated: March 2026 · Reviewed by the KamperHub towing compliance team
+            Last updated: December 2026
           </p>
           <p style={{
             fontSize: '20px',
@@ -290,7 +290,7 @@ export default function TowSimulatorPage() {
             },
             {
               title: 'Cargo Zone Management (Pro)',
-              description: 'Add, move, and remove cargo items across your trailer\'s loading zones. Each zone has a weight total and the simulator recalculates everything instantly — tongue weight percentage, sway risk, axle loads — as you make changes. Free users see the sample rig\'s compliance output; loading-zone overlays and live cargo edits unlock with Pro.',
+              description: 'Add, move, and remove cargo items across your trailer\'s loading zones. Each zone has a weight total and the simulator recalculates everything instantly — tongue weight percentage, sway risk, axle loads — as you make changes. Free users see the results for their own rig, read-only; loading-zone overlays and live cargo edits unlock with Pro.',
               icon: '📦',
             },
             {
@@ -339,7 +339,7 @@ export default function TowSimulatorPage() {
             borderRadius: '12px',
             overflow: 'hidden',
           }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '16px' }}>
+            <table className="guide-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '16px' }}>
               <thead>
                 <tr style={{ backgroundColor: colors.primary }}>
                   <th style={{ padding: '16px 20px', textAlign: 'left', color: colors.white, fontWeight: '600' }}>Feature</th>
