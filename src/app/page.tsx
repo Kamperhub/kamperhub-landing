@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import ArticleLinks from '@/components/ArticleLinks';
 import Image from 'next/image';
 import {
-  Map, Scale, ChevronDown, Check, Menu, X, Battery, Gauge, ArrowRight, Download, Package, AlertTriangle, Timer,
+  Map, Scale, ChevronDown, Check, Battery, Gauge, ArrowRight, Download, Package, AlertTriangle, Timer,
 } from 'lucide-react';
 import { explorerPriceLabel, explorerMonthlyEquivalentLabel } from '@/lib/explorerPrice';
 import TutorialVideos from '@/components/TutorialVideos';
+import HomeHeader from '@/components/home/HomeHeader';
 import { HomeHero, HomeShowcase, HomeWhatsNew, HomeVoices } from '@/components/home/HomeSections';
 
 // Brand Colors - Bush Meets Coast palette
@@ -45,7 +46,6 @@ const colors = {
 };
 
 export default function LandingPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [guideEmail, setGuideEmail] = useState('');
   // Explorer price switches from $10/yr to $19/yr at midnight AEST 1 Oct 2026 —
@@ -246,145 +246,7 @@ export default function LandingPage() {
           })
         }}
       />
-      {/* Navigation */}
-      <nav style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        backgroundColor: colors.cream,
-        borderBottom: `1px solid ${colors.sand}`,
-        zIndex: 1000
-      }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '12px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
-        }}>
-          {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <Image
-              src="/logo-hd.png"
-              alt="KamperHub"
-              width={140}
-              height={47}
-              style={{ borderRadius: '8px' }}
-              priority
-            />
-          </div>
-
-          {/* Desktop Nav */}
-          <div className="desktop-nav" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '22px' }}>
-            <a href="#features" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Features</a>
-            <a href={`${APP_URL}/find-my-plan`} style={{
-              color: colors.white,
-              backgroundColor: '#1f3a2c',
-              textDecoration: 'none',
-              fontWeight: '700',
-              fontSize: '14px',
-              padding: '6px 14px',
-              borderRadius: '100px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}>
-              <Timer size={14} /> 30-Sec Quiz
-            </a>
-            <a href="#pricing" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Pricing</a>
-            <a href={`${APP_URL}/blog`} style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Blog</a>
-            <a href="https://shop.kamperhub.com" style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Shop</a>
-            <a href={`${APP_URL}/library`} style={{ color: '#3d3229', textDecoration: 'none', fontWeight: '500', fontSize: '15px' }}>Bookshelf</a>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: '8px' }}>
-              <a href={`${APP_URL}/login`} style={{
-                padding: '8px 18px',
-                color: colors.darkEarth,
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '15px',
-                borderRadius: '8px',
-                border: '1px solid #a68b6a',
-              }}>
-                Log In
-              </a>
-              <a href={`${APP_URL}/signup`} style={{
-                padding: '8px 18px',
-                backgroundColor: '#1f3a2c',
-                color: colors.white,
-                textDecoration: 'none',
-                fontWeight: '700',
-                fontSize: '15px',
-                borderRadius: '8px',
-              }}>
-                Sign Up
-              </a>
-            </div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="mobile-menu-btn"
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileMenuOpen}
-              style={{ padding: '8px', backgroundColor: 'transparent', border: 'none', cursor: 'pointer', color: colors.darkEarth }}
-            >
-              {mobileMenuOpen ? <X size={24} color={colors.darkEarth} /> : <Menu size={24} color={colors.darkEarth} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div style={{ padding: '16px 24px', borderTop: '1px solid #e8dcc4', backgroundColor: colors.cream }}>
-            <a href="#features" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Features</a>
-            <a href={`${APP_URL}/find-my-plan`} style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              margin: '8px 0',
-              padding: '8px 16px',
-              color: colors.white,
-              backgroundColor: '#1f3a2c',
-              textDecoration: 'none',
-              fontWeight: '700',
-              borderRadius: '100px',
-              fontSize: '14px',
-            }}>
-              <Timer size={16} /> 30-Sec Quiz
-            </a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Pricing</a>
-            <a href={`${APP_URL}/blog`} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Blog</a>
-            <a href="https://shop.kamperhub.com" style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Shop</a>
-            <a href={`${APP_URL}/library`} style={{ display: 'block', padding: '12px 0', color: colors.darkEarth, textDecoration: 'none' }}>Bookshelf</a>
-            <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
-              <a href={`${APP_URL}/login`} style={{
-                flex: 1,
-                padding: '12px',
-                textAlign: 'center' as const,
-                color: colors.darkEarth,
-                textDecoration: 'none',
-                fontWeight: '600',
-                border: '1px solid #a68b6a',
-                borderRadius: '8px',
-              }}>Log In</a>
-              <a href={`${APP_URL}/signup`} style={{
-                flex: 1,
-                padding: '12px',
-                textAlign: 'center' as const,
-                backgroundColor: '#1f3a2c',
-                color: colors.white,
-                textDecoration: 'none',
-                fontWeight: '700',
-                borderRadius: '8px',
-              }}>Sign Up</a>
-            </div>
-          </div>
-        )}
-      </nav>
+      <HomeHeader />
 
       <HomeHero />
 
@@ -930,6 +792,7 @@ export default function LandingPage() {
                 <a href="/caravan-weight-distribution-guide" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Weight Distribution Guide</a>
                 <a href="/caravan-overweight-fines-australia" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Overweight Fines</a>
                 <a href="/resources" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Travel Resources</a>
+                <a href={`${APP_URL}/library`} style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Bookshelf</a>
                 <a href="/community" style={{ display: 'block', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', marginBottom: '12px', fontSize: '16px' }}>Community</a>
               </div>
               <div>
@@ -971,14 +834,6 @@ export default function LandingPage() {
 
       {/* CSS for responsive nav */}
       <style jsx global>{`
-        @media (min-width: 960px) {
-          .desktop-nav { display: flex !important; }
-          .mobile-menu-btn { display: none !important; }
-        }
-        @media (max-width: 959px) {
-          .desktop-nav { display: none !important; }
-          .mobile-menu-btn { display: block !important; }
-        }
         @media (max-width: 600px) { .kh-cta { width: 100%; } }
         .kh-hero, .kh-row, .kh-voices { display: grid; gap: 44px; align-items: center; }
         .kh-new { display: grid; gap: 14px; }
@@ -994,7 +849,7 @@ export default function LandingPage() {
         @media (max-width: 859px) {
           .kh-phone { max-height: 400px; max-width: 280px !important; }
           .kh-home > section { padding-top: 48px !important; padding-bottom: 48px !important; }
-          .kh-home > section.kh-top { padding-top: 70px !important; padding-bottom: 0 !important; }
+          .kh-home > section.kh-top { padding-top: 0 !important; padding-bottom: 0 !important; }
           .kh-hero { padding: 36px 24px 44px !important; gap: 32px; }
           .kh-row, .kh-voices { gap: 28px; }
           .kh-voices video { max-width: 230px !important; }

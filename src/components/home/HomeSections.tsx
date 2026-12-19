@@ -44,7 +44,7 @@ export function HomeHero() {
     { value: '5,900+', label: 'campsites & rest areas' },
   ];
   return (
-    <section className="kh-top" style={{ paddingTop: '78px', background: `linear-gradient(160deg, ${forest} 0%, ${c.forestSoft} 100%)`, color: c.white }}>
+    <section className="kh-top" style={{ paddingTop: 0, background: `linear-gradient(160deg, ${forest} 0%, ${c.forestSoft} 100%)`, color: c.white }}>
       <div className="kh-hero" style={{ maxWidth: '1120px', margin: '0 auto', padding: '56px 24px 64px' }}>
         <div>
           <p style={{ fontSize: '14px', fontWeight: 600, color: '#cfe0cf', marginBottom: '14px' }}>
