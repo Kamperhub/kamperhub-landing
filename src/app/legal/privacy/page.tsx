@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
 
 const colors = {
   primary: '#6b8e6b',
@@ -16,19 +17,11 @@ export default function PrivacyPolicyPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'white' }}>
       {/* Navigation */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: colors.primary, zIndex: 1000 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href="https://app.kamperhub.com/login" style={{ padding: '10px 20px', color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500' }}>Log In</a>
-            <a href="https://app.kamperhub.com/signup" style={{ padding: '10px 24px', backgroundColor: colors.white, color: colors.primary, textDecoration: 'none', fontWeight: '600', borderRadius: '10px', fontSize: '14px' }}>Get Started Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* Header */}
       <div style={{
-        padding: '100px 20px 24px',
+        padding: '32px 20px 24px',
         borderBottom: '1px solid #f3f4f6'
       }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>

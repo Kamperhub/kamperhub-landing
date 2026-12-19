@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Heart, Lightbulb, MessageCircle, Target, Ban, Shield, Users, Mail } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
 
 const colors = {
   primary: '#6b8e6b',
@@ -40,18 +41,10 @@ const partnerCommunities = [
 export default function CommunityPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: colors.cream }}>
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: colors.primary, zIndex: 1000 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href="https://app.kamperhub.com/login" style={{ padding: '10px 20px', color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500' }}>Log In</a>
-            <a href="https://app.kamperhub.com/signup" style={{ padding: '10px 24px', backgroundColor: colors.white, color: colors.primary, textDecoration: 'none', fontWeight: '600', borderRadius: '10px', fontSize: '14px' }}>Get Started Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* Hero */}
-      <section style={{ paddingTop: '120px', paddingBottom: '60px', backgroundColor: colors.white }}>
+      <section style={{ paddingTop: '40px', paddingBottom: '60px', backgroundColor: colors.white }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: colors.gray[500], textDecoration: 'none', marginBottom: '24px', fontSize: '14px' }}><ArrowLeft size={16} /> Back to Home</Link>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: '800', color: colors.gray[900], marginBottom: '16px' }}>Join the KamperHub Community</h1>
@@ -81,7 +74,7 @@ export default function CommunityPage() {
       <section style={{ padding: '40px 0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <h2 style={{ fontSize: '24px', fontWeight: '700', color: colors.gray[900], marginBottom: '24px', textAlign: 'center' }}>Follow Us</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
             {socialLinks.filter(s => !s.primary).map((social, index) => (
               <a key={index} href={social.url} target="_blank" rel="noopener noreferrer" style={{
                 display: 'flex', alignItems: 'center', gap: '16px', padding: '20px 24px', backgroundColor: colors.white, borderRadius: '16px', border: `1px solid ${colors.gray[200]}`, textDecoration: 'none', transition: 'transform 0.2s, box-shadow 0.2s'
@@ -104,7 +97,7 @@ export default function CommunityPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: '700', color: colors.gray[900], marginBottom: '16px', textAlign: 'center' }}>Our Community Values</h2>
           <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '40px', fontSize: '16px' }}>What makes our community great</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
             {guidelines.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -142,7 +135,7 @@ export default function CommunityPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <h2 style={{ fontSize: '24px', fontWeight: '700', color: colors.gray[900], marginBottom: '16px', textAlign: 'center' }}>Friends of KamperHub</h2>
           <p style={{ textAlign: 'center', color: colors.gray[500], marginBottom: '32px', fontSize: '16px' }}>Other great communities we recommend</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', maxWidth: '900px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px', maxWidth: '900px', margin: '0 auto' }}>
             {partnerCommunities.map((community, index) => (
               <a key={index} href={community.url} target="_blank" rel="noopener noreferrer" style={{
                 display: 'block', padding: '20px 24px', backgroundColor: colors.gray[50], borderRadius: '12px', textDecoration: 'none', border: `1px solid ${colors.gray[200]}`

@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { explorerPriceLabel, explorerMonthlyEquivalentLabel } from '@/lib/explorerPrice';
 import TutorialVideos from '@/components/TutorialVideos';
-import HomeHeader from '@/components/home/HomeHeader';
+import SiteHeader from '@/components/SiteHeader';
 import { HomeHero, HomeShowcase, HomeWhatsNew, HomeVoices } from '@/components/home/HomeSections';
 
 // Brand Colors - Bush Meets Coast palette
@@ -246,7 +246,7 @@ export default function LandingPage() {
           })
         }}
       />
-      <HomeHeader />
+      <SiteHeader />
 
       <HomeHero />
 
@@ -268,7 +268,7 @@ export default function LandingPage() {
           <p style={{ textAlign: 'center', color: colors.gray[500], margin: '0 auto 40px', fontSize: '18px', maxWidth: '640px', lineHeight: 1.6 }}>
             Guides and calculators to help you load, tow and camp with confidence.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '14px' }}>
             {[
               { title: 'Weight calculator', description: 'Check GVM, ATM, GCM and towball weight', href: '/caravan-towing-weight-calculator', icon: Scale, tone: colors.tone.sage },
               { title: 'Tow Simulator', description: 'See what happens when you move the load', href: '/tow-simulator', icon: Gauge, tone: colors.tone.clay },
@@ -360,7 +360,7 @@ export default function LandingPage() {
           {/* 3-Tier Pricing Cards */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '24px',
             alignItems: 'stretch',
           }}>

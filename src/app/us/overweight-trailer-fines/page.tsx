@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 
 const APP_URL = 'https://app.kamperhub.com';
 
@@ -120,17 +120,7 @@ export default function OverweightTrailerFinesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/us/towing-weight-calculator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Weight Calculator</Link>
-            <Link href="/us/tow-simulator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Tow Simulator</Link>
-            <a href={`${APP_URL}/signup?redirect=/weights`} style={{ padding: '10px 24px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '600', borderRadius: '8px', fontSize: '20px' }}>Try Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="us" signupHref={`${APP_URL}/signup?redirect=/weights`} />
 
       {/* Hero */}
       <section style={{ backgroundColor: '#fef2f2', padding: '80px 24px', textAlign: 'center' }}>
@@ -279,7 +269,7 @@ export default function OverweightTrailerFinesPage() {
             Why Many RVs Are Overweight Without Realizing It
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             {[
               { title: 'Know Your Limits', description: 'Find your GVWR, GCWR, and towing capacity in the owner\'s manual or on the driver\'s door jamb sticker. Find your trailer\'s GVWR on the federal certification label. Enter them into KamperHub so you always know where you stand.', icon: '📋' },
               { title: 'Weigh Before You Go', description: 'Visit a CAT Scale at your local truck stop ($12-15) before your first trip with a new load. Weigh each axle individually and compare to your rated limits. Many RV owners weigh once per season with a typical load.', icon: '⚖️' },
@@ -336,7 +326,7 @@ export default function OverweightTrailerFinesPage() {
           <h2 style={{ fontSize: '28px', fontWeight: '700', color: colors.darkEarth, marginBottom: '48px', textAlign: 'center' }}>
             Prevention Is Cheaper Than a Fine
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             <Link href="/us/towing-weight-calculator" style={{ textDecoration: 'none' }}>
               <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}`, height: '100%' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>Free Weight Calculator</h3>

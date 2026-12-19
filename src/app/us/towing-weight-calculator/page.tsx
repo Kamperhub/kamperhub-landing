@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import TowCheckWidget from '../../../components/TowCheckWidget';
+import SiteHeader from '@/components/SiteHeader';
 
 const APP_URL = 'https://app.kamperhub.com';
 const UTM = 'utm_source=kamperhub&utm_medium=landing&utm_campaign=us-towing-calculator';
@@ -139,17 +139,7 @@ export default function USTowingWeightCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/us/tow-simulator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Tow Simulator</Link>
-            <a href={`${APP_URL}/blog`} style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Blog</a>
-            <a href={`${APP_URL}/signup?redirect=/weights&region=us&${UTM}`} style={{ padding: '10px 24px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '600', borderRadius: '8px', fontSize: '20px' }}>Try Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="us" signupHref={`${APP_URL}/signup?redirect=/weights&region=us&${UTM}`} />
 
       {/* Hero */}
       <section style={{ backgroundColor: colors.cream, padding: '80px 24px', textAlign: 'center' }}>
@@ -263,7 +253,7 @@ export default function USTowingWeightCalculatorPage() {
             Understanding GVWR, GCWR, Payload, and Tongue Weight
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
             {[
               { term: 'Dry Weight / UVW', definition: 'Unloaded Vehicle Weight — the weight of your trailer as shipped from the factory, with no water, propane, or personal belongings. This is the starting point for all weight calculations.' },
               { term: 'GVWR', definition: 'Gross Vehicle Weight Rating — the maximum your vehicle or trailer can weigh when fully loaded. Set by the manufacturer and stamped on the Federal Certification Label.' },
@@ -290,7 +280,7 @@ export default function USTowingWeightCalculatorPage() {
             What Happens If Your RV or Trailer Is Overweight
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             {[
               { title: 'Insurance Protection', description: 'If you\'re in an accident while exceeding weight ratings, your insurer can reject your claim. A single weight check before each trip protects you from catastrophic financial loss.', icon: '🛡️' },
               { title: 'Avoid DOT Citations', description: 'Many states require recreational trailers to stop at weigh stations. Overweight citations can range from $200 to over $10,000 depending on the state, severity, and whether it\'s classified as a commercial violation.', icon: '🚨' },
@@ -342,7 +332,7 @@ export default function USTowingWeightCalculatorPage() {
           <p style={{ fontSize: '18px', color: colors.slate, textAlign: 'center', marginBottom: '48px', lineHeight: '1.6' }}>
             The calculator tells you if you&apos;re compliant. These guides help you understand why — and what to do if you&apos;re not.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             <Link href="/us/tow-simulator" style={{ textDecoration: 'none' }}>
               <div style={{ padding: '24px', backgroundColor: colors.white, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}`, height: '100%' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>Tow Simulator</h3>

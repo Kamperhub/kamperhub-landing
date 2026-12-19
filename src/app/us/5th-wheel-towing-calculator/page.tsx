@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import PinWeightQuickCheck from '../../../components/PinWeightQuickCheck';
+import SiteHeader from '@/components/SiteHeader';
 
 const APP_URL = 'https://app.kamperhub.com';
 
@@ -83,17 +83,7 @@ export default function FifthWheelTowingCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/us/towing-weight-calculator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Weight Calculator</Link>
-            <Link href="/us/tow-simulator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Tow Simulator</Link>
-            <a href={`${APP_URL}/signup?redirect=/weights`} style={{ padding: '10px 24px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '600', borderRadius: '8px', fontSize: '20px' }}>Try Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="us" signupHref={`${APP_URL}/signup?redirect=/weights`} />
 
       {/* Hero */}
       <section style={{ backgroundColor: colors.cream, padding: '80px 24px', textAlign: 'center' }}>
@@ -154,7 +144,7 @@ export default function FifthWheelTowingCalculatorPage() {
             which limits you hit first.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
             <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px', textAlign: 'center' }}>
               <div style={{ fontSize: '48px', fontWeight: '800', color: colors.primary, marginBottom: '8px' }}>10–15%</div>
               <div style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px' }}>Travel Trailer Tongue Weight</div>
@@ -277,7 +267,7 @@ export default function FifthWheelTowingCalculatorPage() {
             tow rating alone often leads to overloaded rear axles and poor handling.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             {[
               { title: 'Tow Rating ≠ Safe Towing', description: 'A truck rated to tow 15,000 lbs may only have 3,000 lbs of payload. Once pin weight, passengers, and gear consume that payload, you\'re overloaded — regardless of tow rating.', icon: '🚫' },
               { title: 'Dealer Lots Don\'t Check Payload', description: 'Most dealers match truck tow ratings to trailer weight. They rarely verify payload, pin weight, or GVWR. This is how buyers end up with trucks that "can tow it" but can\'t carry the load within their weight limits.', icon: '🏪' },
@@ -371,7 +361,7 @@ export default function FifthWheelTowingCalculatorPage() {
           <h2 style={{ fontSize: '28px', fontWeight: '700', color: colors.darkEarth, marginBottom: '48px', textAlign: 'center' }}>
             More Towing &amp; Weight Tools
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             <Link href="/us/towing-weight-calculator" style={{ textDecoration: 'none' }}>
               <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}`, height: '100%' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>RV Towing Weight Calculator</h3>

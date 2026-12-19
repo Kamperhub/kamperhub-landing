@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
 
 // "Our story" — Scott's own words, agreed 2026-09-30 (app S275). The same core
 // story runs on app.kamperhub.com/about and shop.kamperhub.com/about; if you
@@ -34,17 +35,9 @@ const pStyle = { fontSize: '18px', color: colors.body, lineHeight: 1.75, margin:
 export default function AboutPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: colors.cream }}>
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: colors.primary, zIndex: 1000 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href={`${APP_URL}/login`} style={{ padding: '10px 20px', color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: 500 }}>Log In</a>
-            <a href={`${APP_URL}/signup`} style={{ padding: '10px 24px', backgroundColor: colors.white, color: colors.primary, textDecoration: 'none', fontWeight: 600, borderRadius: '10px', fontSize: '14px' }}>Get Started Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
-      <section style={{ paddingTop: '120px', paddingBottom: '40px', backgroundColor: colors.white }}>
+      <section style={{ paddingTop: '40px', paddingBottom: '40px', backgroundColor: colors.white }}>
         <div style={{ maxWidth: '760px', margin: '0 auto', padding: '0 24px' }}>
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: colors.muted, textDecoration: 'none', marginBottom: '24px', fontSize: '14px' }}>
             <ArrowLeft size={16} /> Back to Home

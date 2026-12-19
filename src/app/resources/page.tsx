@@ -20,6 +20,7 @@ const colors = {
 };
 
 import type { LucideIcon } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
 
 interface ResourceLink { name: string; url: string; description?: string; }
 interface ResourceSection { title: string; icon: LucideIcon; description?: string; links: ResourceLink[]; }
@@ -90,17 +91,9 @@ const lockedCategories = [
 export default function ResourcesPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: colors.cream }}>
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, backgroundColor: colors.primary, zIndex: 1000 }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href="https://app.kamperhub.com/login" style={{ padding: '10px 20px', color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontWeight: '500' }}>Log In</a>
-            <a href="https://app.kamperhub.com/signup" style={{ padding: '10px 24px', backgroundColor: colors.white, color: colors.primary, textDecoration: 'none', fontWeight: '600', borderRadius: '10px', fontSize: '14px' }}>Get Started Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
-      <section style={{ paddingTop: '120px', paddingBottom: '40px', backgroundColor: colors.white }}>
+      <section style={{ paddingTop: '40px', paddingBottom: '40px', backgroundColor: colors.white }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: colors.gray[500], textDecoration: 'none', marginBottom: '24px', fontSize: '14px' }}><ArrowLeft size={16} /> Back to Home</Link>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: '800', color: colors.gray[900], marginBottom: '16px' }}>Travel Resources</h1>
@@ -142,7 +135,7 @@ export default function ResourcesPage() {
       <section style={{ padding: '40px 0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: '700', color: colors.gray[900], marginBottom: '32px' }}>Featured Resources</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '16px' }}>
             {previewSections.map((section, index) => (<ResourceCard key={index} section={section} />))}
           </div>
         </div>
@@ -178,7 +171,7 @@ export default function ResourcesPage() {
             </p>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
               gap: '12px',
               marginBottom: '32px',
               textAlign: 'left'

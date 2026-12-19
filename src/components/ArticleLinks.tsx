@@ -102,7 +102,7 @@ export default function ArticleLinks({ set }: { set: ArticleSet }) {
     <section aria-label="Helpful articles" style={{ padding: '56px 24px', backgroundColor: '#FFFFFF' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>
         <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#3d3229', margin: '0 0 20px' }}>Helpful Articles</h2>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '4px 32px' }}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '4px 32px' }}>
           {articles.map(([slug, title]) => (
             <li key={slug}>
               <a href={`${BLOG}/${slug}`} style={{ display: 'block', padding: '10px 0', color: '#3d8b8b', textDecoration: 'none', fontSize: '16px', fontWeight: '500', lineHeight: '1.5' }}>{title}</a>

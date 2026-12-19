@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
 import { explorerPriceLabel } from '@/lib/explorerPrice';
+import SiteHeader from '@/components/SiteHeader';
 
 export const revalidate = 3600;
 
@@ -142,38 +142,7 @@ export default function TowSimulatorPage() {
       />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{
-        backgroundColor: colors.primary,
-        padding: '16px 24px',
-      }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
-          <Link href="/">
-            <Image src="/logo.png" alt="KamperHub" width={140} height={50} priority />
-          </Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/caravan-towing-weight-calculator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Weight Calculator</Link>
-            <a href={`${APP_URL}/blog`} style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Blog</a>
-            <a href={`${APP_URL}/signup?redirect=/tow-simulator`} style={{
-              padding: '10px 24px',
-              backgroundColor: colors.accent,
-              color: colors.white,
-              textDecoration: 'none',
-              fontWeight: '600',
-              borderRadius: '8px',
-              fontSize: '20px',
-            }}>
-              Try Free
-            </a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="guide" signupHref={`${APP_URL}/signup?redirect=/tow-simulator`} />
 
       {/* Hero */}
       <section style={{
@@ -414,7 +383,7 @@ export default function TowSimulatorPage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
             gap: '24px',
           }}>
             {[
@@ -546,7 +515,7 @@ export default function TowSimulatorPage() {
           <h2 style={{ fontSize: '32px', fontWeight: '700', color: colors.darkEarth, marginBottom: '48px', textAlign: 'center' }}>
             Related Weight &amp; Towing Tools
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             <Link href="/caravan-towing-weight-calculator" style={{ textDecoration: 'none' }}>
               <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}`, height: '100%' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>

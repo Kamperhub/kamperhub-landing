@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 
 const APP_URL = 'https://app.kamperhub.com';
 
@@ -121,17 +121,7 @@ export default function CaravanOverweightFinesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/caravan-towing-weight-calculator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Weight Calculator</Link>
-            <Link href="/tow-simulator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Tow Simulator</Link>
-            <a href={`${APP_URL}/signup?redirect=/weights`} style={{ padding: '10px 24px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '600', borderRadius: '8px', fontSize: '20px' }}>Try Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="guide" signupHref={`${APP_URL}/signup?redirect=/weights`} />
 
       {/* Hero */}
       <section style={{ backgroundColor: '#fef2f2', padding: '80px 24px', textAlign: 'center' }}>
@@ -284,7 +274,7 @@ export default function CaravanOverweightFinesPage() {
             setup, many caravanners unknowingly exceed legal limits.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             {[
               { title: 'Know Your Limits', description: 'Find your GVM, GCM, and towing capacity in the owner\'s manual. Find your caravan\'s tare weight and ATM on the compliance plate. Enter them into KamperHub so you always know where you stand.', icon: '📋' },
               { title: 'Weigh Before You Go', description: 'Visit a public weighbridge before your first trip with a new load configuration. Many weighbridges are free. Compare the actual weights to your rated limits.', icon: '⚖️' },
@@ -341,7 +331,7 @@ export default function CaravanOverweightFinesPage() {
           <h2 style={{ fontSize: '28px', fontWeight: '700', color: colors.darkEarth, marginBottom: '48px', textAlign: 'center' }}>
             Prevention Is Cheaper Than a Fine
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             <Link href="/caravan-towing-weight-calculator" style={{ textDecoration: 'none' }}>
               <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}`, height: '100%' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>Free Weight Calculator</h3>

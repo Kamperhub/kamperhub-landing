@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ArticleLinks from '@/components/ArticleLinks';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 
 const APP_URL = 'https://app.kamperhub.com';
 
@@ -128,17 +128,7 @@ export default function CaravanWeightDistributionGuidePage() {
       />
 
       {/* Nav */}
-      <nav className="guide-nav" style={{ backgroundColor: colors.primary, padding: '16px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/"><Image src="/logo.png" alt="KamperHub" width={140} height={50} priority /></Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href="/" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Home</Link>
-            <Link href="/caravan-towing-weight-calculator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Weight Calculator</Link>
-            <Link href="/tow-simulator" style={{ color: 'rgba(255,255,255,0.9)', textDecoration: 'none', fontSize: '20px', fontWeight: '500' }}>Tow Simulator</Link>
-            <a href={`${APP_URL}/signup?redirect=/weights`} style={{ padding: '10px 24px', backgroundColor: colors.accent, color: colors.white, textDecoration: 'none', fontWeight: '600', borderRadius: '8px', fontSize: '20px' }}>Try Free</a>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader links="guide" signupHref={`${APP_URL}/signup?redirect=/weights`} />
 
       {/* Hero */}
       <section style={{ backgroundColor: colors.cream, padding: '80px 24px', textAlign: 'center' }}>
@@ -169,7 +159,7 @@ export default function CaravanWeightDistributionGuidePage() {
             reduced steering control, and increased stopping distances even when total weight limits are not exceeded.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '24px' }}>
             {[
               {
                 title: 'Stability & Sway Prevention',
@@ -414,7 +404,7 @@ export default function CaravanWeightDistributionGuidePage() {
             Your caravan&apos;s axle setup affects how weight is distributed across the wheels and how much flexibility you have with loading.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
             <div style={{ padding: '24px', backgroundColor: colors.cream, borderRadius: '12px' }}>
               <h3 style={{ fontSize: '20px', fontWeight: '700', color: colors.darkEarth, marginBottom: '12px' }}>Single Axle Caravans</h3>
               <p style={{ fontSize: '16px', color: colors.slate, lineHeight: '1.6' }}>
@@ -459,7 +449,7 @@ export default function CaravanWeightDistributionGuidePage() {
             This means a setup can fall outside compliance even when the caravan&apos;s total weight appears acceptable.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '48px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px', marginBottom: '48px' }}>
             <div style={{ padding: '24px', backgroundColor: colors.white, borderRadius: '12px', borderLeft: `4px solid ${colors.primary}` }}>
               <h3 style={{ fontSize: '18px', fontWeight: '700', color: colors.darkEarth, marginBottom: '8px', marginTop: 0 }}>
                 Towball Weight → Vehicle GVM

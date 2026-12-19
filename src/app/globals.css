@@ -26,20 +26,8 @@ button {
   font-family: inherit;
 }
 
-/* Guide pages on phones: keep the logo and Try Free, drop the text links that
-   pushed the button off-screen, and let the tables fit. */
-.guide-nav a {
-  white-space: nowrap;
-}
-
+/* Guide pages on phones: let the tables fit. */
 @media (max-width: 767px) {
-  .guide-nav a:not(:first-child):not(:last-child),
-  .guide-nav div > div > a:first-child:not(:last-child) {
-    display: none;
-  }
-  .guide-nav div > div > a:last-child {
-    font-size: 17px !important;
-  }
   .guide-table {
     font-size: 14px !important;
   }
