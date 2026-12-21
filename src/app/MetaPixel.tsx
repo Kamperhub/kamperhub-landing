@@ -40,6 +40,8 @@ export function MetaPixel() {
     n.queue = [];
     // Stops Meta's script also reporting address changes, clicks and page descriptions by itself.
     n.disablePushState = true;
+    // Our own PageView on each in-app page change; without this Meta's script drops all but the first.
+    n.allowDuplicatePageViews = true;
     const t = b.createElement('script');
     t.async = true;
     t.src = 'https://connect.facebook.net/en_US/fbevents.js';
@@ -61,15 +63,6 @@ export function MetaPixel() {
     window.fbq('track', 'PageView');
   }, [pathname]);
 
-  return (
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style={{ display: 'none' }}
-        src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-        alt=""
-      />
-    </noscript>
-  );
+  // No <noscript> image: browsers fetched it as well, counting every visit twice.
+  return null;
 }
