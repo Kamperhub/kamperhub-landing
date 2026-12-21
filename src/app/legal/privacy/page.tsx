@@ -12,7 +12,7 @@ const colors = {
 };
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = '17 December 2026';
+  const lastUpdated = '21 December 2026';
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'white' }}>
@@ -257,10 +257,10 @@ export default function PrivacyPolicyPage() {
               Meta Pixel (Facebook and Instagram)
             </h3>
             <p style={{ color: '#374151', lineHeight: '1.7', margin: '0 0 12px 0' }}>
-              We use the Meta Pixel on kamperhub.com and throughout the KamperHub app. It tells Meta, the company behind Facebook and Instagram, when you visit our pages and, in the app, when you view the login or sign-up page, complete sign-up, start a subscription checkout or subscribe. We use this to measure and improve our advertising on Facebook and Instagram.
+              We use the Meta Pixel on kamperhub.com, in the KamperHub app and on our shop at shop.kamperhub.com. It tells Meta, the company behind Facebook and Instagram, when you visit our pages and, in the app, when you view the login or sign-up page, complete sign-up, start a subscription checkout or subscribe. We use this to measure and improve our advertising on Facebook and Instagram, and to show our ads there to people who have visited our websites.
             </p>
             <p style={{ color: '#374151', lineHeight: '1.7', margin: '0 0 16px 0' }}>
-              Meta receives your IP address, browser and device details, the page you are viewing and cookie identifiers, and if you are logged in to Facebook or Instagram it may link this activity to your account. We do not send your name, email address or payment details to Meta through the Pixel. Meta handles this information under its own policy at <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer" style={{ color: '#6b8e6b' }}>facebook.com/privacy/policy</a>. You can manage how Meta uses it in your <a href="https://www.facebook.com/adpreferences/ad_settings" target="_blank" rel="noopener noreferrer" style={{ color: '#6b8e6b' }}>Facebook ad preferences</a>, or block cookies in your browser settings.
+              Meta receives your IP address, browser and device details, the page you are viewing and cookie identifiers, and if you are logged in to Facebook or Instagram it may link this activity to your account. We do not send your name, email address or payment details to Meta through the Pixel. When you pay for a subscription, Meta receives the amount and currency. Meta handles this information under its own policy at <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer" style={{ color: '#6b8e6b' }}>facebook.com/privacy/policy</a>. You can manage how Meta uses it in your <a href="https://www.facebook.com/adpreferences/ad_settings" target="_blank" rel="noopener noreferrer" style={{ color: '#6b8e6b' }}>Facebook ad preferences</a>, or block cookies in your browser settings.
             </p>
 
             <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#111827', margin: '16px 0 8px 0' }}>

@@ -38,6 +38,8 @@ export function MetaPixel() {
     n.loaded = true;
     n.version = '2.0';
     n.queue = [];
+    // Stops Meta's script also reporting address changes, clicks and page descriptions by itself.
+    n.disablePushState = true;
     const t = b.createElement('script');
     t.async = true;
     t.src = 'https://connect.facebook.net/en_US/fbevents.js';
@@ -45,8 +47,9 @@ export function MetaPixel() {
     s?.parentNode?.insertBefore(t, s);
     /* eslint-enable */
 
+    window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
     window.fbq('init', META_PIXEL_ID);
-    window.fbq('track', 'PageView');
+    // The effect below sends the PageView, first page included.
   }, []);
 
   // Track navigations
